@@ -50,13 +50,14 @@ public class main{
         lightCube.setAffectedByLight(false);
         lightCube.x = roomLight.x; lightCube.y = roomLight.y; lightCube.z = roomLight.z;
 
+
         world.addEntity(cm);
         world.activeCamera = cm;
         
         world.ambience = 0.1;
 
         Engine eg = new Engine();
-        eg.setWindowDefaultColor(0xFF757474);
+        eg.setWindowDefaultColor(0xFF0a0a0a);
         eg.enableBilinearTextureFiltering();
         eg.run(world);
     }
