@@ -1,5 +1,15 @@
 ![VALDA 3D Engine Banner](assets/VALDA_FINAL.png)
 
+### Table of Contents
+* About: "What is it?"
+* Motive
+* Mesh Generation
+* Lighting
+* Texture Sampling
+* Engine Architecture
+* Memory Efficiency and Data Layout
+* Run Instructions
+
 ### **What is it?**
 **VALDA** is a multi-threaded, tile-based CPU software rasterizer written in Java built from scratch without external graphics APIs. It provides custom math and rendering classes to transform 3D geometry, apply lighting values, sample textures, and render frames on screen.
 <br><br>
