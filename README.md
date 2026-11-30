@@ -9,6 +9,7 @@
 | Texture Sampling | |
 | Engine Architecture | |
 | Memory and Data | |
+| Input Controls | |
 | Run Instructions | |
 
 <br><br>
@@ -84,6 +85,9 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 <br><br>
 
 ## User Input Controls
+
+The engine supports full custom keyboard bindings, but requires rewiring in order to added more keybinds. Below are the default controls to move around when running the renderer.
+
 | Shortcut | Action |
 |----------|--------|
 | W | Move Forward |  
