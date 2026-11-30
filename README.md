@@ -1,18 +1,27 @@
 ![VALDA 3D Engine Banner](assets/VALDA_FINAL.png)
 
 ### Table of Contents
-* About: "What is it?"
-* Motive
-* Mesh Generation
-* Lighting
-* Texture Sampling
-* Engine Architecture
-* Memory Efficiency and Data Layout
-* Run Instructions
+| Section | Description |
+| --------- | --------- | 
+| About | |
+| Mesh Generation | |
+| Lighting | | 
+| Texture Sampling | |
+| Engine Architecture | |
+| Memory and Data | |
+| Run Instructions | |
+
+<br><br>
+
+## About
+
+<br>
 
 ### **What is it?**
 **VALDA** is a multi-threaded, tile-based CPU software rasterizer written in Java built from scratch without external graphics APIs. It provides custom math and rendering classes to transform 3D geometry, apply lighting values, sample textures, and render frames on screen.
-<br><br>
+
+<br>
+
 ### **Motive**
 The VALDA engine grew out of hands-on studying in linear algebra, computer graphics, and system design-reasearching how mathematical transforms, clipping, and rasterizing can turn raw numbers into real-time rendered visuals. Working on this project bridged the gap between abstract math and low-level rendering behavior.
 <br><br>
@@ -74,6 +83,26 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 
 <br><br>
 
+## User Input Controls
+| Shortcut | Action |
+|----------|--------|
+| W | Move Forward |  
+| A | Move Left |  
+| S | Move Backward |  
+| D | Move Right |  
+| Shift | Toggle Sprint |  
+| V | Wireframe |  
+| Ctrl | Move Down |  
+| Space | Move Up |  
+| ↑ | Look Up |  
+| ← | Look Left |  
+| ↓ | Look Down |  
+| → | Look Right |  
+
+<br><br>
+
+## Run Instructions
+
 **Specifications**: 
 * Requires Java extension installation (such as VS Code Java extension).
 
@@ -84,5 +113,5 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 
 <br>
 
-**Run Instruction**: 
+**Run**: 
 * java -cp out Main
