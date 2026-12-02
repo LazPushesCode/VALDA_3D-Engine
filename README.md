@@ -9,6 +9,7 @@
 | Texture Sampling | |
 | Engine Architecture | |
 | Memory and Data | |
+| Animation | |
 | Input Controls | |
 | Run Instructions | |
 
@@ -81,6 +82,14 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 <br>
 
 * **Tile Buffers:** The screen is divided into partitioned tiles, each owning its own colorBuffer and depthBuffer. Worker threads rasterize assigned tiles in parallel without sharing mutable pixel buffers.
+
+<br><br>
+
+## Animation
+
+<p align="center">
+  <img src="assets/Animation_DEMO.gif" alt="Animation DEMO" width="720" />
+</p>
 
 <br><br>
 
