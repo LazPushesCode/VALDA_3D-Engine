@@ -10,6 +10,7 @@
 | Engine Architecture | |
 | Memory and Data | |
 | Animation | |
+| Benchmark | |
 | Input Controls | |
 | Run Instructions | |
 
@@ -90,6 +91,57 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 <p align="center">
   <img src="assets/Animation_DEMO.gif" alt="Animation DEMO" width="720" />
 </p>
+
+<br><br>
+
+## Benchmark Testing
+
+### Threads
+
+| **Worker Threads** | **Avg FPS** | **Time** | 
+| :--- | :---: | :---: |
+| 1 Thread | 42 FPS | 23.82 ms |
+| 2 Threads | 64.5 FPS | 15.43 ms |
+| 4 Threads | 62.7 FPS | 15.83 ms |
+| 8 Threads | 86.5 FPS | 11.45 ms |
+| 16 Threads | 109.4 FPS | 9.20 ms** |
+
+### Triangles
+| **Triangle Count** | **Avg FPS** | **Time** | 
+| :--- | :---: | :---: |
+| 100 | 122.2 FPS | 8.18 ms |
+| 1,000 | 109.4 FPS | 9.20 ms |
+| 10,000 | 83.4 FPS | 11.99 ms |
+| 25,000 | 56.9 FPS | 17.59 ms |
+| 50,000 | 40.9 FPS | 24.46 ms |
+
+### Screen Resolution
+| **Resolution** | **Pixel Count** | **Avg FPS** | **Time** |
+| :--- | :---: | :---: | :---: |
+| 800x600 | 480,000 | 302 FPS | 3.30 ms |
+| 1280x720 | 921,600 | 186 FPS | 5.38 ms |
+| 1920x1080 | 2,073,600 | 109.4 FPS | 9.20 ms |
+
+### Lighting
+
+| **Light Type** | **Avg FPS** | **Time** | 
+| :--- | :---: | :---: |
+| No Lights | 109.4 FPS | 9.20 ms |
+| 1 Directional | 85.3 FPS | 11.71 ms |
+| 1 Point | 82 FPS | 12.18 ms |
+| 1 Spot | 81.6 FPS | 12.26 ms |
+| All 3 (Dir + Point + Spot) | 63.5 FPS | 15.75 ms |
+
+### Texture Filtering
+
+| **Filtering Mode** | **Avg FPS** | **Time** |
+| :--- | :---: | :---: |
+| Nearest-Neighbor (Not Textured) | 121.6 FPS | 8.22 ms |
+| Bilinear (Not Textured) | 118.3 FPS | 8.45 ms | 
+| Nearest-Neighbor (Textured) | 113.4 FPS | 8.81 ms |
+| Bilinear (Textured) | 109.4 FPS | 9.20 ms |
+
+
 
 <br><br>
 
