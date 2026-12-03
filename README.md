@@ -96,6 +96,15 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 
 ## Benchmark Testing
 
+Below are a series of single-variable benchmark results isolating the performance impact of each rendering feature. Every test locks a shared configuration after a 100-frame JVM warmup, scaling one parameter at a time.
+
+<br><br>
+
+Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java version "23.0.1"**
+
+<br>
+
+
 ### Threads
 
 | **Worker Threads** | **Avg FPS** | **Time** | 
@@ -104,9 +113,14 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 | 2 Threads | 64.5 FPS | 15.43 ms |
 | 4 Threads | 62.7 FPS | 15.83 ms |
 | 8 Threads | 86.5 FPS | 11.45 ms |
-| 16 Threads | 109.4 FPS | 9.20 ms** |
+| 16 Threads | 109.4 FPS | 9.20 ms |
+
+-> **Configuration:** (1,000 triangles, 1920x1080, bilinear texture filtering, no lights)
+
+<br>
 
 ### Triangles
+
 | **Triangle Count** | **Avg FPS** | **Time** | 
 | :--- | :---: | :---: |
 | 100 | 122.2 FPS | 8.18 ms |
@@ -115,6 +129,10 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 | 25,000 | 56.9 FPS | 17.59 ms |
 | 50,000 | 40.9 FPS | 24.46 ms |
 
+-> **Configuration:** (1920x1080, bilinear texture filtering, no lights, 16 threads)
+
+<br>
+
 ### Screen Resolution
 | **Resolution** | **Pixel Count** | **Avg FPS** | **Time** |
 | :--- | :---: | :---: | :---: |
@@ -122,8 +140,11 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 | 1280x720 | 921,600 | 186 FPS | 5.38 ms |
 | 1920x1080 | 2,073,600 | 109.4 FPS | 9.20 ms |
 
-### Lighting
+-> **Configuration:** (1000 triangles, bilinear texture filtering, no lights, 16 threads)
 
+<br>
+
+### Lighting
 | **Light Type** | **Avg FPS** | **Time** | 
 | :--- | :---: | :---: |
 | No Lights | 109.4 FPS | 9.20 ms |
@@ -132,8 +153,11 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 | 1 Spot | 81.6 FPS | 12.26 ms |
 | All 3 (Dir + Point + Spot) | 63.5 FPS | 15.75 ms |
 
-### Texture Filtering
+-> **Configuration:** (1000 triangles, 1920x1080, bilinear texture filtering, 16 threads)
 
+<br>
+
+### Texture Filtering
 | **Filtering Mode** | **Avg FPS** | **Time** |
 | :--- | :---: | :---: |
 | Nearest-Neighbor (Not Textured) | 121.6 FPS | 8.22 ms |
@@ -141,7 +165,7 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 | Nearest-Neighbor (Textured) | 113.4 FPS | 8.81 ms |
 | Bilinear (Textured) | 109.4 FPS | 9.20 ms |
 
-
+-> **Configuration:** (1000 triangles, 1920x1080, no lights, 16 threads)
 
 <br><br>
 
