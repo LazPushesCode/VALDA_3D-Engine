@@ -40,6 +40,8 @@ VALDA is capable of generating various geometric shapes including cubes, pyramid
 <br><br>
 ## Lighting
 
+Lighting is evaluated per-pixel during texture sampling, using light intensity and distance attenuation to determine the final shaded pixel color. VALDA supports three light types - **point, spot, and directional** - giving you flexible control over light in the scene.
+
 | Parameter | Point | Spot | Directional |
 | :--- | :---: | :---: | :---:|
 | **Render** | <img src="assets/POINTLIGHT_DEMO.png" alt="Point Light" width="260" /> | <img src="assets/SPOTLIGHT_DEMO.png" alt="Spotlight" width="260" /> | <img src="assets/DIRECTIONAL_DEMO.png" alt="Directional Light" width="260" /> |
@@ -88,9 +90,14 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 
 ## Animation
 
+VALDA includes an animation system allowing the user to submit blueprints to the manager for continuous movement of an entity or a group of vectors on that entity.
+
+The **AnimationManager** tracks all active animation instances and interpolates entity transforms, orientations, and camera/vector paths over keyframes.
+
 <p align="center">
   <img src="assets/Animation_DEMO.gif" alt="Animation DEMO" width="720" />
 </p>
+The GIF showcases animation on entity's vertex groups-grouping vertices into columns so the AnimationManager can apply keyframe animation to each group independently.
 
 <br><br>
 
@@ -105,7 +112,7 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 <br>
 
 <p align="center">
-  <img src="assets/TESTING2_DEMO.png" alt="Tesing DEMO" width="720" />
+  <img src="assets/TESTING2_DEMO.png" alt="Testing DEMO" width="720" />
 </p>
 
 
