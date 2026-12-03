@@ -167,6 +167,17 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 
 -> **Configuration:** (1000 triangles, 1920x1080, no lights, 16 threads)
 
+<br>
+
+### Multi-Feature Workloads
+| **Rendering Mode** | **Configuration** | **Avg FPS** | **Time** |
+| ----- | ----- | ----- | ----- |
+| **Lightweight** | 2,000 tris, 1280×720, Nearest, 1 Directional Light, 16 threads | — | — |
+| **Balanced** | 10,000 tris, 1920×1080, Nearest, 1 Directional Light, 16 threads | — | — |
+| **Medium** | 10,000 tris, 1920×1080, Bilinear, 2 Lights (Dir + Point), 16 threads | — | — |
+| **High** | 25,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | — | — |
+| **Extreme** | 50,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | — | — |
+
 <br><br>
 
 ## User Input Controls
