@@ -183,11 +183,11 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 ### Multi-Feature Workloads
 | **Rendering Mode** | **Configuration** | **Avg FPS** | **Time** |
 | ----- | ----- | ----- | ----- |
-| **Lightweight** | 2,000 tris, 1280×720, Nearest, 1 Directional Light, 16 threads | — | — |
-| **Balanced** | 10,000 tris, 1920×1080, Nearest, 1 Directional Light, 16 threads | — | — |
-| **Medium** | 10,000 tris, 1920×1080, Bilinear, 2 Lights (Dir + Point), 16 threads | — | — |
-| **High** | 25,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | — | — |
-| **Extreme** | 50,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | — | — |
+| **Lightweight** | 2,000 tris, 1280×720, Nearest, 1 Directional Light, 16 threads | 192.1 FPS | 5.21 ms |
+| **Balanced** | 10,000 tris, 1920×1080, Nearest, 1 Directional Light, 16 threads | 86.2 FPS | 11.6 ms |
+| **Medium** | 10,000 tris, 1920×1080, Bilinear, 2 Lights (Dir + Point), 16 threads | 71.6 FPS | 13.97 ms |
+| **High** | 25,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | 50.3 FPS | 19.89 ms |
+| **Extreme** | 50,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | 35.3 FPS | 28.31 ms |
 
 <br><br>
 
