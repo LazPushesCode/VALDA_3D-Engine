@@ -70,6 +70,8 @@ VALDA utilizes UV texture mapping and barycentric coordinates to assign color to
 
 ### Class Architecture Diagram
 
+Entity relationship diagram showcasing class ownership and responsibilities across the engine. The Engine class orchestrates the TriangleManager, AnimationManager, WindowManager, InputManager and TileManager systems, each handling a specified task in the rendering loop. Users pass a Scene class - which manages all Entity, Light, and Camera objects - into the engine, while all rendering math is computed under the hood. 
+
 <p align"center">
   <img src="assets/class_diagram.png" alt="VALDA Engine Class Architecture Diagram" width = "1080"/>
 </p>
@@ -77,6 +79,8 @@ VALDA utilizes UV texture mapping and barycentric coordinates to assign color to
 <br>
 
 ### Rendering Pipeline
+
+Breakdown of how local mesh vertices are passed through the pipeline and eventually converted to screen pixels.
 
 [![Rendering Pipeline](assets/Engine_Pipeline.drawio.png)](https://github.com/LazPushesCode/VALDA_3D-Engine/blob/main/assets/Engine_Pipeline.drawio.png?raw=true)
 *Click the diagram to view in full resolution.*
