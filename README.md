@@ -78,9 +78,8 @@ VALDA utilizes UV texture mapping and barycentric coordinates to assign color to
 
 ### Rendering Pipeline
 
-<p align"center">
-  <img src="assets/Engine_Pipeline.drawio.png" alt="VALDA Engine Pipeline" width = "1080"/>
-</p>
+[![Rendering Pipeline](assets/Engine_Pipeline.drawio.png)](https://github.com/LazPushesCode/VALDA_3D-Engine/blob/main/assets/Engine_Pipeline.drawio.png?raw=true)
+*Click the diagram to view in full resolution.*
 
 <br><br>
 
