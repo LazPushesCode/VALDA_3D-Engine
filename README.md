@@ -66,8 +66,20 @@ VALDA utilizes UV texture mapping and barycentric coordinates to assign color to
 
 ## Engine Architecture
 
+<br>
+
+### Class Architecture Diagram
+
 <p align"center">
   <img src="assets/class_diagram.png" alt="VALDA Engine Class Architecture Diagram" width = "1080"/>
+</p>
+
+<br>
+
+### Rendering Pipeline
+
+<p align"center">
+  <img src="assets/Engine_Pipeline.drawio.png" alt="VALDA Engine Pipeline" width = "1080"/>
 </p>
 
 <br><br>
