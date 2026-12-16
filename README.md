@@ -3,16 +3,16 @@
 ### Table of Contents
 | Section | Description |
 | --------- | --------- | 
-| About | |
-| Mesh Generation | |
-| Lighting | | 
-| Texture Sampling | |
-| Engine Architecture | |
-| Memory and Data | |
-| Animation | |
-| Benchmark | |
-| Input Controls | |
-| Run Instructions | |
+| [About](#about) | Overview of the VALDA 3D software rasterizer and the motivation behind building it |
+| [Mesh Generation](#mesh-generation) | Procedural generation of vertex/index primitives |
+| [Lighting](#lighting) | Per-pixel point, spot, and directional lighting | 
+| [Texture Sampling](#texture-sampling) | Nearest-neighbor and bilinear texture filtering across meshes |
+| [Engine Architecture](#engine-architecture) | Overview of VALDA's engine design |
+| [Memory Efficiency and Data Layout](#memory-efficiency-and-data-layout) | Flat primitive arrays and cache-friendly buffer memory layout |
+| [Animation](#animation) | Keyframe system for entity and vertex group animation |
+| [Benchmark Testing](#benchmark-testing) | Single-variable and multi-feature performance metrics |
+| [User Input Controls](#user-input-controls) | Keyboard bindings for camera and engine controls |
+| [Run Instructions](#run-instructions) | Engine requirements along with compile and execution directions |
 
 <br><br>
 
@@ -26,7 +26,7 @@
 <br>
 
 ### **Motive**
-The VALDA engine grew out of hands-on studying in linear algebra, computer graphics, and system design-reasearching how mathematical transforms, clipping, and rasterizing can turn raw numbers into real-time rendered visuals. Working on this project bridged the gap between abstract math and low-level rendering behavior.
+The VALDA engine grew out of hands-on studying in linear algebra, computer graphics, and system design-researching how mathematical transforms, clipping, and rasterizing can turn raw numbers into real-time rendered visuals. Working on this project bridged the gap between abstract math and low-level rendering behavior.
 <br><br>
 
 ## Mesh Generation
@@ -97,7 +97,7 @@ The **AnimationManager** tracks all active animation instances and interpolates 
 <p align="center">
   <img src="assets/Animation_DEMO.gif" alt="Animation DEMO" width="720" />
 </p>
-The GIF showcases animation on entity's vertex groups-grouping vertices into columns so the AnimationManager can apply keyframe animation to each group independently.
+The GIF showcases animation on an entity's vertex groups-grouping vertices into columns so the AnimationManager can apply keyframe animation to each group independently.
 
 <br><br>
 
@@ -193,7 +193,7 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 
 ## User Input Controls
 
-The engine supports full custom keyboard bindings, but requires rewiring in order to added more keybinds. Below are the default controls to move around when running the renderer.
+The engine supports full custom keyboard bindings, but requires rewiring in order to add more keybinds. Below are the default controls to move around when running the renderer.
 
 | Shortcut | Action |
 |----------|--------|
@@ -215,11 +215,11 @@ The engine supports full custom keyboard bindings, but requires rewiring in orde
 ## Run Instructions
 
 **Specifications**: 
-* Requires Java extension installation (such as VS Code Java extension).
+* **JDK 23 or higher** (must be run from repository root so 'assets\' are seen).
 
 <br>
 
-**Complie Instructions**: 
+**Compile Instructions**: 
 * javac -d out src/*.java
 
 <br>
