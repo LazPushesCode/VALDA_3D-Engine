@@ -132,17 +132,17 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 
 
 ### Threads
-| **Worker Threads** | **Avg FPS** | **Time** | 
-| :--- | :---: | :---: |
-| 1 Thread | 42 FPS | 23.82 ms |
-| 2 Threads | 64.5 FPS | 15.43 ms |
-| 4 Threads | 62.7 FPS | 15.83 ms |
-| 8 Threads | 86.5 FPS | 11.45 ms |
-| 16 Threads | 109.4 FPS | 9.20 ms |
+| **Worker Threads** | **Avg FPS** | **Time** | **Time vs. Baseline** |
+| :--- | :---: | :---: | :---: |
+| 1 Thread | 44.1 FPS | 22.6 ms | Baseline |
+| 2 Threads | 69.3 FPS | 14.44 ms | 45.71% |
+| 4 Threads | 72.2 FPS | 13.85 ms | 38.72% | 
+| 8 Threads | 95.4 FPS | 10.48 ms | 53.63% |
+| 16 Threads | 109.4 FPS | 9.20 ms | 59.29% |
 
 -> **Configuration:** (1,000 triangles, 1920x1080, bilinear texture filtering, no lights)
 
--> **Summary:** The jump from 1 to 2 threads resulted in a 42.75% increase in performance, while a jump from 1 to 16 threads estimated to be 88.74%. The data reveals how important higher thread counts are towards CPU rendering, making it a near necessity when scaling into multi-feature processing.
+-> **Summary:** 
 
 <br>
 
@@ -150,24 +150,24 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 
 | **Triangle Count** | **Avg FPS** | **Time** | **Time vs. Baseline** |
 | :--- | :---: | :---: | :---: |
-| 100 | 122.2 FPS | 8.18 ms | |
-| 1,000 | 109.4 FPS | 9.20 ms | |
-| 10,000 | 83.4 FPS | 11.99 ms | |
-| 25,000 | 56.9 FPS | 17.59 ms | |
-| 50,000 | 40.9 FPS | 24.46 ms | |
+| 100 | 122.2 FPS | 8.18 ms | Baseline |
+| 1,000 | 109.4 FPS | 9.20 ms | 12.47% |
+| 10,000 | 83.4 FPS | 11.99 ms | 46.58% |
+| 25,000 | 56.9 FPS | 17.59 ms | 115.04% |
+| 50,000 | 40.9 FPS | 24.46 ms | 119.02% |
 
 -> **Configuration:** (1920x1080, bilinear texture filtering, no lights, 16 threads)
 
--> **Summary:"** An increase of 100 triangles to 1000 triangles outputs an 11% decrease in performance. 
+-> **Summary:"** 
 
 <br>
 
 ### Screen Resolution
 | **Resolution** | **Pixel Count** | **Avg FPS** | **Time** | **Time vs. Baseline** |
-| :--- | :---: | :---: | :---: | | 
-| 800x600 | 480,000 | 302 FPS | 3.30 ms | |
-| 1280x720 | 921,600 | 186 FPS | 5.38 ms | |
-| 1920x1080 | 2,073,600 | 109.4 FPS | 9.20 ms | |
+| :--- | :---: | :---: | :---: | :---: | 
+| 800x600 | 480,000 | 302 FPS | 3.30 ms | Baseline |
+| 1280x720 | 921,600 | 186 FPS | 5.38 ms | 63.03% |
+| 1920x1080 | 2,073,600 | 109.4 FPS | 9.20 ms | 178.79% |
 
 -> **Configuration:** (1000 triangles, bilinear texture filtering, no lights, 16 threads)
 
@@ -178,23 +178,23 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 ### Lighting
 | **Light Type** | **Avg FPS** | **Time** | **Time vs. No Light)** |
 | :--- | :---: | :---: | :---: |
-| No Lights | 109.4 FPS | 9.20 ms | BaseLine |
-| 1 Directional | 85.3 FPS | 11.71 ms |  |
-| 1 Point | 82 FPS | 12.18 ms | |
-| 1 Spot | 81.6 FPS | 12.26 ms | |
-| All 3 (Dir + Point + Spot) | 63.5 FPS | 15.75 ms | |
+| No Lights | 109.4 FPS | 9.20 ms | Baseline |
+| 1 Directional | 85.3 FPS | 11.71 ms | 27.28% |
+| 1 Point | 82 FPS | 12.18 ms | 32.39% |
+| 1 Spot | 81.6 FPS | 12.26 ms | 33.26% |
+| All 3 (Dir + Point + Spot) | 63.5 FPS | 15.75 ms | 71.20% |
 
 -> **Configuration:** (1000 triangles, 1920x1080, bilinear texture filtering, 16 threads)
 
 <br>
 
 ### Texture Filtering
-| **Filtering Mode** | **Avg FPS** | **Time** |
-| :--- | :---: | :---: |
-| Nearest-Neighbor (Not Textured) | 121.6 FPS | 8.22 ms |
-| Bilinear (Not Textured) | 118.3 FPS | 8.45 ms | 
-| Nearest-Neighbor (Textured) | 113.4 FPS | 8.81 ms |
-| Bilinear (Textured) | 109.4 FPS | 9.20 ms |
+| **Filtering Mode** | **Avg FPS** | **Time** | **Texture vs. No Texture** |
+| :--- | :---: | :---: | :---: |
+| Nearest-Neighbor (Not Textured) | 121.6 FPS | 8.22 ms | Baseline |
+| Nearest-Neighbor (Textured) | 113.4 FPS | 8.81 ms | 7.18% |
+| Bilinear (Not Textured) | 118.3 FPS | 8.45 ms | Baseline |
+| Bilinear (Textured) | 109.4 FPS | 9.20 ms | 8.88% |
 
 -> **Configuration:** (1000 triangles, 1920x1080, no lights, 16 threads)
 
@@ -203,11 +203,11 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 ### Multi-Feature Workloads
 | **Rendering Mode** | **Configuration** | **Avg FPS** | **Time** | **Time vs. Baseline** |
 | ----- | ----- | ----- | ----- | ----- |
-| **Lightweight** | 2,000 tris, 1280×720, Nearest, 1 Directional Light, 16 threads | 192.1 FPS | 5.21 ms | |
-| **Balanced** | 10,000 tris, 1920×1080, Nearest, 1 Directional Light, 16 threads | 86.2 FPS | 11.6 ms | |
-| **Medium** | 10,000 tris, 1920×1080, Bilinear, 2 Lights (Dir + Point), 16 threads | 71.6 FPS | 13.97 ms | |
-| **High** | 25,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | 50.3 FPS | 19.89 ms | |
-| **Extreme** | 50,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | 35.3 FPS | 28.31 ms | |
+| **Lightweight** | 2,000 tris, 1280×720, Nearest, 1 Directional Light, 16 threads | 192.1 FPS | 5.21 ms | Baseline |
+| **Balanced** | 10,000 tris, 1920×1080, Nearest, 1 Directional Light, 16 threads | 86.2 FPS | 11.6 ms | 122.65% |
+| **Medium** | 10,000 tris, 1920×1080, Bilinear, 2 Lights (Dir + Point), 16 threads | 71.6 FPS | 13.97 ms | 168.14% |
+| **High** | 25,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | 50.3 FPS | 19.89 ms | 281.77%  |
+| **Extreme** | 50,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | 35.3 FPS | 28.31 ms | 443.38% |
 
 <br><br>
 
