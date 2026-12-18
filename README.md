@@ -135,14 +135,14 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 | **Worker Threads** | **Avg FPS** | **Time** | **Time vs. Baseline** |
 | :--- | :---: | :---: | :---: |
 | 1 Thread | 44.1 FPS | 22.6 ms | Baseline |
-| 2 Threads | 69.3 FPS | 14.44 ms | 45.71% |
+| 2 Threads | 69.3 FPS | 14.44 ms | 36.11% |
 | 4 Threads | 72.2 FPS | 13.85 ms | 38.72% | 
 | 8 Threads | 95.4 FPS | 10.48 ms | 53.63% |
 | 16 Threads | 109.4 FPS | 9.20 ms | 59.29% |
 
 -> **Configuration:** (1,000 triangles, 1920x1080, bilinear texture filtering, no lights)
 
--> **Summary:** 
+-> **Summary:** Analyzing the jumps in performance, there is an exponential increase in speed going from 1 to 2 threads. Adding further threads provide small improvements, but plataues slightly after 8.
 
 <br>
 
@@ -158,7 +158,7 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 
 -> **Configuration:** (1920x1080, bilinear texture filtering, no lights, 16 threads)
 
--> **Summary:"** 
+-> **Summary:"** 100-1000 triangles has minimal performance drops with first signs of struggle at 10,000. Rendering time appears to scale linearly with the number of triangles.
 
 <br>
 
@@ -171,12 +171,12 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 
 -> **Configuration:** (1000 triangles, bilinear texture filtering, no lights, 16 threads)
 
--> **Summary:** 
+-> **Summary:** Between 480,000 and 2,073,600 pixels, there is a 178.79% increase in frametime. A drop of 200 fps and a 5.9 ms increase in rendering time showcases how greater number of pixels can slow down the CPU greatly.
 
 <br>
 
 ### Lighting
-| **Light Type** | **Avg FPS** | **Time** | **Time vs. No Light)** |
+| **Light Type** | **Avg FPS** | **Time** | **Time vs. No Light** |
 | :--- | :---: | :---: | :---: |
 | No Lights | 109.4 FPS | 9.20 ms | Baseline |
 | 1 Directional | 85.3 FPS | 11.71 ms | 27.28% |
@@ -185,6 +185,8 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 | All 3 (Dir + Point + Spot) | 63.5 FPS | 15.75 ms | 71.20% |
 
 -> **Configuration:** (1000 triangles, 1920x1080, bilinear texture filtering, 16 threads)
+
+-> **Summary:** Each light reduces performance by a decent margin with directional having the least impact compared to point and spot, which are relatively the same. Rendering all 3 simultaneously does show there is a linear decrease when adding additional lights to the engine.
 
 <br>
 
@@ -198,6 +200,8 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 
 -> **Configuration:** (1000 triangles, 1920x1080, no lights, 16 threads)
 
+-> **Summary:** Though textures do decrease the performance of the engine, they are not too costly when compared to other features. Additionally, the performance hit going from nearest-neighbor to bilinear filtering modes is almost negligible, giving more reason to use the latter.
+
 <br>
 
 ### Multi-Feature Workloads
@@ -208,6 +212,8 @@ Testing is performed on a **12th Gen Intel(R) Core(TM) i7-12650H** using **Java 
 | **Medium** | 10,000 tris, 1920×1080, Bilinear, 2 Lights (Dir + Point), 16 threads | 71.6 FPS | 13.97 ms | 168.14% |
 | **High** | 25,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | 50.3 FPS | 19.89 ms | 281.77%  |
 | **Extreme** | 50,000 tris, 1920×1080, Bilinear, 3 Lights (Dir + Point + Spot), 16 threads | 35.3 FPS | 28.31 ms | 443.38% |
+
+-> **Summary:** Scaling from lightweight to extreme still maintains over 35 fps with 25 times more triangles, 2.25 times more pixels, bilinear texture filtering and 3 lights, all on a CPU. 
 
 <br><br>
 
