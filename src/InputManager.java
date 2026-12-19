@@ -11,6 +11,7 @@ public class InputManager implements KeyListener{
     wireframe,
     action, action2, action3, // Other keybinds
     closeWindow,
+    showFPS,
     showTiles = false; // Shows bounding boxes of screen tiles used in rendering
 
     // If a key listed is pressed, will set given boolean as true
@@ -33,11 +34,10 @@ public class InputManager implements KeyListener{
             case KeyEvent.VK_2 -> decreaseMovementSpeed = true;
             case KeyEvent.VK_Z -> increaseRotationSpeed = true;
             case KeyEvent.VK_C -> decreaseRotationSpeed = true;
-            case KeyEvent.VK_F -> action = true;
-            case KeyEvent.VK_R -> action2 = true;
-            case KeyEvent.VK_T -> action3 = true;
+            case KeyEvent.VK_R -> action = true;
             case KeyEvent.VK_Q -> rollLeft = true;
             case KeyEvent.VK_E -> rollRight = true;
+            case KeyEvent.VK_F -> showFPS = !showFPS;
             case KeyEvent.VK_V -> wireframe = !wireframe;
         }
     }
@@ -61,9 +61,7 @@ public class InputManager implements KeyListener{
             case KeyEvent.VK_Z -> increaseRotationSpeed = false;
             case KeyEvent.VK_C -> decreaseRotationSpeed = false;
             case KeyEvent.VK_CAPS_LOCK -> sprint = !sprint;
-            case KeyEvent.VK_F -> action = false;
-            case KeyEvent.VK_R -> action2 = false;
-            case KeyEvent.VK_T -> action3 = false;
+            case KeyEvent.VK_R -> action = false;
             case KeyEvent.VK_Q -> rollLeft = false;
             case KeyEvent.VK_E -> rollRight = false;
             // case KeyEvent.VK_V -> wireframe = ;

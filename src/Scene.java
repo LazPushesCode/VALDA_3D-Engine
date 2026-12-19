@@ -187,6 +187,11 @@ public class Scene {
         processedIndicesSize = 0;
         // currentVerticesSize = 0;
     }
+    void updateLightMatrices(){
+        for(Light l : lights.values()){
+            l.updateLightMatrix();
+        }
+    }
     // Occurs once during settup alongside bindVertices()
     void initializeGlobalIndices(){
         int currentIndicesIndex = 0;

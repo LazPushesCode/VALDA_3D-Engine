@@ -43,7 +43,7 @@ public class WindowManager {
         frame.dispose();
     }
     // Refreshes screen and updates pixel colors
-    void updateScreen(TileManager tm){
+    void updateScreen(TileManager tm, boolean showFPS){
       java.util.Arrays.fill(panel.pixels, 0xFF000000); // Reset all pixel colors to black
       for(Tile t : tm.tiles){ // Iterate through each tile
          int srcPos = 0;
@@ -51,6 +51,7 @@ public class WindowManager {
          int destPos = (int)(t.tileWidth * (t.yOffset - t.tileLength)); // tile's starting pixel position
          System.arraycopy(t.tileColorBuffer,srcPos, panel.pixels, destPos, tileColorBufferLength); // copy tile's color buffer into panel's pixel buffer, which panel then draws these colors on screen
       }
+      panel.showFpsHud = showFPS;
       panel.repaint(); // Draw color pixels on screen
     }
     // Initialize input listener to allow system to poll user input.
@@ -150,7 +151,8 @@ public class WindowManager {
             double wy2 = s.globalVertices[pos2+wy_offset];
             double wz2 = s.globalVertices[pos2+wz_offset];
             double nx2 = s.globalVertices[pos2+nx_offset]; 
-            double ny2 = s.globalVertices[pos2+ny_offset];
+            double ny2;
+             ny2 = s.globalVertices[pos2+ny_offset];
             double nz2 = s.globalVertices[pos2+nz_offset];
             double tx2 = s.globalVertices[pos2+tx_offset]; 
             double ty2 = s.globalVertices[pos2+ty_offset];
@@ -474,6 +476,11 @@ public class WindowManager {
                      double dotNL = Math.max(0.0, (nx * lx) + (ny * ly) + (nz * lz));
                      if(dotNL <= 0)continue;
 
+                     boolean inShadow = inShadow(s, l, wx, wy, wz);
+                     if(inShadow){
+                        continue;
+                     }
+
                      double hx = lx + vx;
                      double hy = ly + vy;
                      double hz = lz + vz;
@@ -516,6 +523,14 @@ public class WindowManager {
                         double inten = (angle - outerCutOff) / epsilon;
                         spotIntensity = Math.max(0, Math.min(1.0, inten));
                      }
+                     diffuseR = inShadow ? 0 : diffuseR;
+                     diffuseG = inShadow ? 0 : diffuseG;
+                     diffuseB = inShadow ? 0 : diffuseB;
+
+                     specularR = inShadow ? 0 : specularR;
+                     specularG = inShadow ? 0 : specularG;
+                     specularB = inShadow ? 0 : specularB;
+
                      additiveR += (diffuseR + specularR) * attenuation * spotIntensity;
                      additiveG += (diffuseG + specularG) * attenuation * spotIntensity;
                      additiveB += (diffuseB + specularB) * attenuation * spotIntensity;
@@ -566,6 +581,26 @@ public class WindowManager {
          //    if(e.prioritize) t.tilePrioritize[pixel] = 1;
          // }
       
+   }
+   boolean inShadow(Scene s, int index, double wx, double wy, double wz){
+      Light l = s.lights.get(index);
+      if(l == null || l.shadowMap == null) return false;
+      double[] lData = l.combinedMatrix.data;
+      double lx = lData[0]*wx + lData[1]*wy + lData[2]*wz + lData[3];
+      double ly = lData[4]*wx + lData[5]*wy + lData[6]*wz + lData[7];
+      double lz = lData[8]*wx + lData[9]*wy + lData[10]*wz + lData[11];
+      double lw = lData[12]*wx + lData[13]*wy + lData[14]*wz + lData[15];
+      if(lw <= 0) return false;
+      double lwInv = 1.0/lw;
+      lx *= lwInv;
+      ly *= lwInv;
+      lz *= lwInv;
+      int xScreen = (int) ((1.0 + lx) * 0.5 * l.shadowMapWidth);
+      int yScreen =(int) ((1.0 - ly) * 0.5 * l.shadowMapLength);
+      if(xScreen < 0 || xScreen >= l.shadowMapWidth || yScreen < 0 || yScreen >= l.shadowMapLength){
+         return false;
+      }
+      return (lz+0.005) < (l.shadowMap[yScreen * l.shadowMapWidth + xScreen]);
    }
    void renderParticlesOnTile(Tile t, Scene s){
       // if(t.id < 3 || t.id > 12)return;

@@ -1,3 +1,6 @@
+
+import java.util.Arrays;
+
 public class Light extends Entity{
 
     static final int DIRECTIONAL = 0; // Light that has no real position, simply casts light from a direction (ie. the sun)
@@ -5,6 +8,7 @@ public class Light extends Entity{
     static final int SPOTLIGHT = 2; // Light with real position, emitting light in a focused cone beam
 
     int ID; // Light ID given by scene class
+
 
     double xDir, yDir, zDir; // Light direction in 3D space
     double intensity; // How bright the emission of light is
@@ -18,6 +22,21 @@ public class Light extends Entity{
 
     double linearAttenuation;
     double quadraticAttenuation;
+
+    double FOV;
+    double near;
+    double far;
+
+    Matrix viewMatrix;
+    Matrix projectionMatrix;
+    Matrix combinedMatrix;
+
+    double[] shadowMap;
+
+    int shadowMapCount;
+    int shadowMapWidth;
+    int shadowMapLength;
+    int shadowMapSize;
 
     // Initializes Light and values.
     // Takes tx, ty, and tz as parameters determining light's 3D world positioning
@@ -36,6 +55,43 @@ public class Light extends Entity{
         outerCutOff = 0.7;
         linearAttenuation = 0.05;
         quadraticAttenuation = 0.05;
+    }
+    void initializeShadowMappingValues(int width, int length){
+        if(type == POINT){
+            shadowMapSize = width*length*6;
+        } else {
+            shadowMapSize = width*length;
+        }
+        shadowMapWidth = width;
+        shadowMapLength = length;
+        shadowMap  = new double[shadowMapSize];
+        viewMatrix = Matrix.identity();
+        projectionMatrix = Matrix.identity();
+        FOV = 2*innerCutOff;
+        near = 0.1;
+        far = 1000;
+        fillShadowBuffer();
+    }
+    void updateLightMatrix(){
+        updateViewMatrix();
+        updateProjectionMatrix();
+        combinedMatrix = projectionMatrix.multiply(viewMatrix);
+    }
+    void updateViewMatrix(){
+        viewMatrix = Matrix.Rotatez(roll)
+        .multiply(Matrix.Rotatex(pitch))
+        .multiply(Matrix.Rotatey(-yaw))
+        .multiply(Matrix.Translate(-x,-y,-z));
+    }
+    void updateProjectionMatrix(){
+        double t = 1/Math.tan(FOV/2);
+        double [] temp = {
+            t, 0, 0, 0,
+            0, t, 0, 0,
+            0, 0, -(far+near)/(near-far), -2*far*near/(near-far),
+            0, 0, 1, 0
+        };
+        projectionMatrix.data = temp;
     }
     // Secondary Light constructor to list light type alongside x, y, and z world coordinates
     Light(int giventype, double tx, double ty, double tz){
@@ -98,5 +154,8 @@ public class Light extends Entity{
         xDir = Math.sin(yRadians) * Math.cos(pRadians);
         yDir = Math.sin(pRadians);
         zDir = Math.cos(yRadians) * Math.cos(pRadians);
+    }
+    void fillShadowBuffer(){
+        Arrays.fill(shadowMap, -1000);
     }
 }

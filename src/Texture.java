@@ -19,6 +19,7 @@ public class Texture {
             buffer = new int[height * width]; // Image size is height * width, so make buffer same size
             image.getRGB(0, 0, width, height, buffer, 0, width);
         } catch (Exception e) {
+            System.out.println("texture creation failed");
         }
     }
     

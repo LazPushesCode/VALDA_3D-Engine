@@ -48,8 +48,8 @@ public class main{
         lightCube.cubeMesh(false);
         world.addEntity(lightCube);
         lightCube.setAffectedByLight(false);
+        lightCube.setAffectedByShadowMapping(false);
         lightCube.x = roomLight.x; lightCube.y = roomLight.y; lightCube.z = roomLight.z;
-
 
         world.addEntity(cm);
         world.activeCamera = cm;
@@ -57,7 +57,8 @@ public class main{
         world.ambience = 0.1;
 
         Engine eg = new Engine();
-        eg.setWindowDefaultColor(0xFF0a0a0a);
+        eg.setWindowDefaultColor(0xFF757474);
+        eg.enableShadows(true);
         eg.enableBilinearTextureFiltering();
         eg.run(world);
     }

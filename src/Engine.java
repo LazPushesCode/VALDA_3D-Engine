@@ -7,10 +7,13 @@ public class Engine {
     InputManager inputManager; // Manages user input and values
     AnimationManager animationManager; // Manages keyframe animation systems
     TileManager tileManager; // Manages screen tiles rendering
+    ShadowManager shadowManager;
 
     int cores; // Number of cores available for use in rendering
 
     boolean displayPipelineInfo; // Displays info used for debugging in terminal
+
+    boolean shadowsEnabled;
 
     int defaultWindowColor;
 
@@ -18,12 +21,26 @@ public class Engine {
     // Initializes all classes engine uses in main rendering loop
     Engine(){ 
         cores = Runtime.getRuntime().availableProcessors();
+        System.out.println("cores: " + cores);
+        window = new WindowManager(1920, 1080, cores);
+        inputManager = new InputManager();
+        animationManager = new AnimationManager(5,1);
+        shadowManager = new ShadowManager();
+        window.addInputListener(inputManager);
+        tileManager = new TileManager();
+        displayPipelineInfo = false;
+        defaultWindowColor = 0xFF000000;
+        shadowsEnabled = false;
+    }
+    Engine(int coreCount){ 
+        cores = coreCount;
         window = new WindowManager(1920, 1080, cores);
         inputManager = new InputManager();
         animationManager = new AnimationManager(5,1);
         window.addInputListener(inputManager);
         tileManager = new TileManager();
         displayPipelineInfo = false;
+        shadowsEnabled = false;
         defaultWindowColor = 0xFF000000;
     }
     // Reassigns window dimensions before runtime
@@ -46,8 +63,11 @@ public class Engine {
         window.textureFilteringType = window.BILINEAR;
     }
     // If on, displays time analytics of each pipeline segment
-    void enableDisplayPipelineInformation(){
+    void enableDisplayPipelineInformationInTerminal(){
         displayPipelineInfo = true;
+    }
+    void enableShadows(boolean b){
+        shadowsEnabled = b;
     }
     // Starts the main render loop of pipeline.
     // Takes a scene as a parameter. Given scene will have all its objects rendered on screen
@@ -61,6 +81,10 @@ public class Engine {
         Camera activeCamera = sceneToRender.activeCamera; // Snatch primary camera reference from scene
 
         activeCamera.aspect = (double) window.width / window.length; // Set primary camera's aspect using window's dimnesions
+
+        if(shadowsEnabled){
+            shadowManager.initializeSceneShadowBuffers(sceneToRender);
+        }
 
         long currentTime = (System.currentTimeMillis()); 
         long previousTime = 0;
@@ -83,6 +107,7 @@ public class Engine {
 
         // Main rendering loop
         boolean runLoop = true;
+        boolean flag2 = false;
         while(runLoop){ 
             try {
                 deltaTime = (currentTime - previousTime)%1000;
@@ -100,6 +125,11 @@ public class Engine {
                 sceneToRender.entityConversions(); // Converts entities to clip space
                 sceneToRender.fillLightBuffer(); // Resets light buffers, updating values
                 sceneToRender.applyLightRotations(); // Applies rotation transfromation on all lights
+                if(shadowsEnabled){
+                    sceneToRender.updateLightMatrices();
+                    shadowManager.clearShadowBuffers(sceneToRender);
+                    shadowManager.renderShadowMap(sceneToRender);
+                }
                 timeConv += (System.nanoTime() - start);
 
                 start = System.nanoTime();
@@ -125,7 +155,7 @@ public class Engine {
                 timeRender += (System.nanoTime() - start);
 
                 start = System.nanoTime();
-                window.updateScreen(tileManager); // Fill screen with pixel colors computed by each tile
+                window.updateScreen(tileManager, inputManager.showFPS); // Fill screen with pixel colors computed by each tile
                 timeScreen += (System.nanoTime() - start);
 
                 if(window.errorOccured) break;

@@ -72,6 +72,7 @@ public class Entity {
     boolean prioritize; // Determines if entity is prioritized to render in front of other entities regardless of depth
     boolean affectedByLight; // Determines if entity undergoes pixel lighting operations
     boolean useDefaultColorWithTexture;
+    boolean affectedByShadowMap; // Determines if shadowmapping is computed on entity
     
     // Initializes entity and variables. Requires secondary mesh generation to create mesh data
     Entity(){
@@ -106,6 +107,7 @@ public class Entity {
         backFaceCulling = true;
         prioritize = false;
         affectedByLight = true;
+        affectedByShadowMap = true;
         hasTexture = false;
         hasNormalMap = false;
         useDefaultColorWithTexture = false;
@@ -135,6 +137,9 @@ public class Entity {
     void setAffectedByLight(boolean statement){
         affectedByLight = statement;
     }
+    void setAffectedByShadowMapping(boolean statement){
+        affectedByShadowMap = statement;
+    }
     void setDefaultColor(int color){
         defaultColor = color;
     }
@@ -150,6 +155,10 @@ public class Entity {
     }
     // Sets texture variables based on given texture
     void applyTexture(Texture t){
+        if(t.buffer == null){
+            System.out.println("couldn't apply texture.");
+            return;
+        }
         textureHeight = t.height;
         textureWidth = t.width;
         textureBuffer = t.buffer;
@@ -395,6 +404,7 @@ public class Entity {
         double width = 1 / (double)(col-1); // Increment to add to zCurr
 
         int indIdx = 0;
+        int vertCount = 0;
         double[] meshVertices = new double[(int)(row*col)*INITIAL_MESH_STRIDE];
         int[] meshIndices = new int[(int)((row-1)*(col-1))*6];
         for(int i = 0; i < row; i++){
@@ -405,26 +415,31 @@ public class Entity {
                 meshVertices[index+1] = 0; 
                 meshVertices[index+2] = zCurr; 
                 meshVertices[index+3] = 1; 
-                meshVertices[index+4] = 0; 
-                meshVertices[index+5] = 0;
+                meshVertices[index+4] = 1-(xCurr +0.5); 
+                meshVertices[index+5] = (zCurr + 0.5);
                 zCurr += width;
+                vertCount++;
             }
             xCurr += height; 
             zCurr = -0.5;
         }
         int vertIdx = 0;
         // Stitch indices together
+        int triCount = 0;
         for(int i = 0; i < row-1; i++){
             for(int j = 0; j < col-1; j++){
                 meshIndices[indIdx++]= vertIdx; meshIndices[indIdx++] = vertIdx+1; meshIndices[indIdx++] = vertIdx+7;
                 meshIndices[indIdx++]= vertIdx+7; meshIndices[indIdx++] = vertIdx+6; meshIndices[indIdx++] = vertIdx;
                 vertIdx++;
+                triCount += 2;
             }
             vertIdx++;
         }
         meshVertices = MeshGenerator.bakeNormalVectors(meshVertices, meshIndices);
         initializeArrays(meshVertices, meshIndices);
         initializeVariables();
+        System.out.println("vertice count: " + vertCount);
+        System.out.println("triangle count: " + triCount);
         transformation = Matrix.Identity();
     }
     void triangleMesh(){

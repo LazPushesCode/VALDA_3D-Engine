@@ -39,7 +39,7 @@ public class Camera extends Entity{
         .multiply(Matrix.Rotatex(pitch))
         .multiply(Matrix.Rotatey(-yaw))
         .multiply(Matrix.Translate(-x,-y,-z));
-    } 
+    }
     // Reinitializes projection matrix every frame
     // View matrix creates the view volume and perspective transformation
     void updateProjectionMatrix(){
