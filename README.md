@@ -10,6 +10,7 @@
 | [Engine Architecture](#engine-architecture) | Overview of VALDA's engine design |
 | [Memory Efficiency and Data Layout](#memory-efficiency-and-data-layout) | Flat primitive arrays and cache-friendly buffer memory layout |
 | [Animation](#animation) | Keyframe system for entity and vertex group animation |
+| [Shadow Mapping](#shadow-mapping) | Projection of shadows onto surfaces |
 | [Benchmark Testing](#benchmark-testing) | Single-variable and multi-feature performance metrics |
 | [User Input Controls](#user-input-controls) | Keyboard bindings for camera and engine controls |
 | [Run Instructions](#run-instructions) | Engine requirements along with compile and execution directions |
