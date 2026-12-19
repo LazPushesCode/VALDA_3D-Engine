@@ -116,6 +116,15 @@ The GIF showcases animation on an entity's vertex groups-grouping vertices into 
 
 <br><br>
 
+## Shadow Mapping
+
+This feature allows objects in front of a light source to cast shadows onto objects behind it. Using both light and camera perspectives, shadows can accurately project themselves and create a more immersive scenery. **Shadow mapping** in VALDA is still in early development and will undergo a few optimizations to improve frametime.
+
+<p align"center">
+  <img src="assets/Shadows.png" alt="Shadow Mapping" width = "1080"/>
+</p>
+
+
 ## Benchmark Testing
 
 Below are a series of single-variable benchmark results isolating the performance impact of each rendering feature. Every test locks a shared configuration after a 100-frame JVM warmup, scaling one parameter at a time.
