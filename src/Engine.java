@@ -77,6 +77,18 @@ public class Engine {
     void addScript(SceneScript script){
         scripts.add(script);
     }
+    void createMeshAnimation(double[] animation){
+        animationManager.addVectorAnimation(animation);
+    }
+    void createEntityAnimation(double[] animation){
+        animationManager.addTransformAnimation(animation);
+    }
+    void animateMesh(Entity e, int trackIndex, int animationID, double startTime){
+        animationManager.applyAnimationOnMesh(e, trackIndex, animationID, startTime);
+    }
+    void animateEntity(Entity e, int animationID){
+        animationManager.applyAnimationOnEntity(e, animationID);
+    }
     // Starts the main render loop of pipeline.
     // Takes a scene as a parameter. Given scene will have all its objects rendered on screen
     void run(Scene sceneToRender){

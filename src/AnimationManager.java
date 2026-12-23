@@ -75,6 +75,11 @@ public class AnimationManager {
         for(int i = startIndex; i < length+ startIndex; i++){
             transformKeyframeData[i] = givenKeyFrames[i - startIndex];
         }
+        for(int i = 1; i < keyFramesAdded; i++){
+            int prevIndex = startIndex + ((i-1)*TRANSFORM_KEYFRAME_STRIDE);
+            int nextIndex = startIndex + (i*TRANSFORM_KEYFRAME_STRIDE);
+            if(transformKeyframeData[10] == 1)transformKeyframeData[nextIndex] += transformKeyframeData[prevIndex]; 
+        }
         int blueprintIndex = transformAnimationCount * BLUEPRINT_STRIDE;
         transformBlueprints[blueprintIndex] = startIndex;
         transformBlueprints[blueprintIndex+1] = keyFramesAdded; 
@@ -219,12 +224,12 @@ public class AnimationManager {
         maxVectorAnimationCount *= 4;
         double[] newvectorBlueprints = new double[maxVectorAnimationCount*BLUEPRINT_STRIDE];
         System.arraycopy(transformBlueprints, 0, newvectorBlueprints, 0, vectorBlueprints.length);
-        transformBlueprints = newvectorBlueprints;
+        vectorBlueprints = newvectorBlueprints;
      }
 
      void reallocateEntityMemory(){
         maxEntityCount *= 10;
-        int[] newActiveEntities = new int[maxEntityCount*MESH_STRIDE];
+        int[] newActiveEntities = new int[maxEntityCount];
         System.arraycopy(activeEntities, 0, newActiveEntities, 0, activeEntities.length);
         activeEntities = newActiveEntities;
     }
@@ -232,7 +237,7 @@ public class AnimationManager {
         maxMeshCount *= 4;
         int[] newActiveMeshes = new int[maxMeshCount*MESH_STRIDE];
         System.arraycopy(activeEntityMeshes, 0,
-             newActiveMeshes, 0, activeEntityMeshes.length);
+        newActiveMeshes, 0, activeEntityMeshes.length);
         activeEntityMeshes = newActiveMeshes;
     }
     void addKeyFrame(int tx, double ty, double tz,
@@ -279,9 +284,6 @@ public class AnimationManager {
         int currentFrame = e.trackData[trackIndex+1];
         int offset = e.trackData[trackIndex+2];
         int vertCount = e.trackData[trackIndex+3];
-        // System.out.println(Arrays.toString(e.trackIndices));
-        // System.out.println(Arrays.toString(e.trackData));
-        
         double startIndex = vectorBlueprints[animationID*BLUEPRINT_STRIDE];
         double totalKeyFrames = vectorBlueprints[animationID*BLUEPRINT_STRIDE+1];
 
@@ -354,10 +356,10 @@ public class AnimationManager {
                 yInterpolated = ( b0 * vectorKeyFrameData[i0+1] + b1 * vectorKeyFrameData[i1+1] + b2 * vectorKeyFrameData[i2+1] + b3*vectorKeyFrameData[i3+1]);
                 zInterpolated = (b0 * vectorKeyFrameData[i0+2] + b1 * vectorKeyFrameData[i1+2] + b2 * vectorKeyFrameData[i2+2] + b3*vectorKeyFrameData[i3+2]);
                 for(int i = 0; i < vertCount; i++){
-                    int indiceOffset = e.trackIndices[i]*Entity.LOCAL_MESH_STRIDE;
-                    e.worldVertices[indiceOffset] =   xInterpolated;
-                    e.worldVertices[indiceOffset+1] =   yInterpolated;
-                    e.worldVertices[indiceOffset+2] =   zInterpolated;
+                    int indiceOffset = e.trackIndices[i+offset]*Entity.LOCAL_MESH_STRIDE;
+                    e.worldVertices[indiceOffset] = xInterpolated+e.staticVertices[indiceOffset];
+                    e.worldVertices[indiceOffset+1] = yInterpolated+e.staticVertices[indiceOffset+1];
+                    e.worldVertices[indiceOffset+2] = zInterpolated+e.staticVertices[indiceOffset+2];
                 }
             }
             default -> {
@@ -381,7 +383,7 @@ public class AnimationManager {
         if(e.prevTime >= duration){
             e.prevTime -= duration;
             e.currentKeyFrame++;
-            if(e.currentKeyFrame >= totalKeyFrames-1){
+            if(e.currentKeyFrame > totalKeyFrames-1){
                 return true;
             }
             index = (int)startIndex + (e.currentKeyFrame*TRANSFORM_KEYFRAME_STRIDE);
@@ -415,16 +417,19 @@ public class AnimationManager {
                 int i2 = Math.min((int)totalKeyFrames - 1, i1+1);
                 int i0 = Math.max(0, i1-1);
                 int i3 = Math.min((int)totalKeyFrames -1, i2+1);
-
+                
                 i0 = (int)startIndex + (i0*TRANSFORM_KEYFRAME_STRIDE);
                 i1 = (int)startIndex + (i1*TRANSFORM_KEYFRAME_STRIDE);
                 i2 = (int)startIndex + (i2*TRANSFORM_KEYFRAME_STRIDE);
                 i3 = (int)startIndex + (i3*TRANSFORM_KEYFRAME_STRIDE);
-                
+                double x0 = e.xAnimStart;
+                double x1 = transformKeyframeData[i1] + x0;
+                double x2 = transformKeyframeData[i2] + x1;
+                double x3 = transformKeyframeData[i3] + x2;
                 xInterpolated = (b0 * transformKeyframeData[i0] + b1 * transformKeyframeData[i1] + b2 * transformKeyframeData[i2] + b3*transformKeyframeData[i3]);
                 yInterpolated = ( b0 * transformKeyframeData[i0+1] + b1 * transformKeyframeData[i1+1] + b2 * transformKeyframeData[i2+1] + b3*transformKeyframeData[i3+1]);
                 zInterpolated = (b0 * transformKeyframeData[i0+2] + b1 * transformKeyframeData[i1+2] + b2 * transformKeyframeData[i2+2] + b3*transformKeyframeData[i3+2]);
-                e.setWorldPosition(xInterpolated + e.xAnimStart, yInterpolated+ e.yAnimStart,zInterpolated + e.zAnimStart);
+                e.setWorldPosition(xInterpolated+e.xAnimStart, yInterpolated+e.yAnimStart,zInterpolated+e.zAnimStart);
                 e.rotatexWorld(elapsedTime * transformKeyframeData[index+3]);
                 e.rotateyWorld(elapsedTime * transformKeyframeData[index+4]);
                 e.rotatezWorld(elapsedTime * transformKeyframeData[index+5]);
