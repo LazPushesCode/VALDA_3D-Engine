@@ -111,7 +111,7 @@ VALDA includes an animation system allowing the user to submit blueprints to the
 The **AnimationManager** tracks all active animation instances and interpolates entity transforms, orientations, and camera/vector paths over keyframes.
 
 <p align="center">
-  <img src="assets/Animation_DEMO.gif" alt="Animation DEMO" width="720" />
+  <img src="assets/AnimationTest2.gif" alt="Animation DEMO" width="720" />
 </p>
 The GIF showcases animation on an entity's vertex groups-grouping vertices into columns so the AnimationManager can apply keyframe animation to each group independently.
 
