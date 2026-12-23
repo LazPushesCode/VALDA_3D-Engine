@@ -60,6 +60,16 @@ public class Camera extends Entity{
         updateCameraMatrix();
         return this;
     }
+    Matrix inverseProjectionMatrix(){
+        double t = 1.0/Math.tan(FOV/2.0);
+        double [] temp = { 
+        (aspect/t), 0, 0, 0,
+        0, (1.0/t), 0, 0,
+        0, 0, 0, 1,
+        0, 0, (0.5*(far-near))/(far*near), -((0.5*(far+near))/(far+near))
+        };
+        return new Matrix(temp);
+    }
     // Takes user input to process how camera moves
     // Takes InputerManager, WindowManager, and deltaTime as parameters
     void pollInput(InputManager im, WindowManager wm, double deltaTime){

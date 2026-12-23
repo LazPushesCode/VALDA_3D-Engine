@@ -314,7 +314,7 @@ public class MeshGenerator {
     }
 
     static void initializeRubikCubeTextures(Entity cube){
-        Texture tex = new Texture("..\\resources\\assets\\cube-map.jpg");
+        Texture tex = new Texture("..\\assets\\cube-map.jpg");
         // double[] blue = new double[]{0.114, 0.008, 0.21, 0.104};
         // double[] green = new double[]{0.114, 0.346, 0.21, 0.442};
         // double[] red = new double[]{0.114, 0.68, 0.21, 0.776};

@@ -4,6 +4,8 @@
 public class main{
     public static void main(String[] args){
 
+        Engine eg = new Engine();
+
         Camera cm = new Camera(70);
         cm.translate(-9,2,-9);
         cm.yaw+=45;
@@ -11,6 +13,7 @@ public class main{
 
         Scene world = new Scene();
         world.addCamera(cm);
+        world.activeCamera = cm;
 
         Entity cube = new Entity();
         cube.cubeMesh(false);
@@ -32,7 +35,6 @@ public class main{
         world.addEntity(pyramid);
         pyramid.scale(3,3,3);
 
-
         Entity room = new Entity ();
         room.cubeMesh(true);
         room.scale(20, 10, 20);
@@ -51,14 +53,11 @@ public class main{
         lightCube.setAffectedByShadowMapping(false);
         lightCube.x = roomLight.x; lightCube.y = roomLight.y; lightCube.z = roomLight.z;
 
-        world.addEntity(cm);
-        world.activeCamera = cm;
         
         world.ambience = 0.1;
-
-        Engine eg = new Engine();
+        
         eg.setWindowDefaultColor(0xFF757474);
-        eg.enableShadows(true);
+        // eg.enableShadows(true);
         eg.enableBilinearTextureFiltering();
         eg.run(world);
     }

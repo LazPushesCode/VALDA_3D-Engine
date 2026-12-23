@@ -12,7 +12,8 @@ public class InputManager implements KeyListener{
     action, action2, action3, // Other keybinds
     closeWindow,
     showFPS,
-    showTiles = false; // Shows bounding boxes of screen tiles used in rendering
+    showTiles
+    = false; // Shows bounding boxes of screen tiles used in rendering
 
     // If a key listed is pressed, will set given boolean as true
     @Override
@@ -64,7 +65,6 @@ public class InputManager implements KeyListener{
             case KeyEvent.VK_R -> action = false;
             case KeyEvent.VK_Q -> rollLeft = false;
             case KeyEvent.VK_E -> rollRight = false;
-            // case KeyEvent.VK_V -> wireframe = ;
             
         }
     }

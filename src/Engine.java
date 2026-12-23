@@ -1,4 +1,6 @@
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -17,6 +19,8 @@ public class Engine {
 
     int defaultWindowColor;
 
+    List<SceneScript> scripts;
+
     // Default engine constructor if no parameters provided
     // Initializes all classes engine uses in main rendering loop
     Engine(){ 
@@ -26,6 +30,7 @@ public class Engine {
         inputManager = new InputManager();
         animationManager = new AnimationManager(5,1);
         shadowManager = new ShadowManager();
+        scripts = new ArrayList<>();
         window.addInputListener(inputManager);
         tileManager = new TileManager();
         displayPipelineInfo = false;
@@ -68,6 +73,9 @@ public class Engine {
     }
     void enableShadows(boolean b){
         shadowsEnabled = b;
+    }
+    void addScript(SceneScript script){
+        scripts.add(script);
     }
     // Starts the main render loop of pipeline.
     // Takes a scene as a parameter. Given scene will have all its objects rendered on screen
@@ -117,6 +125,10 @@ public class Engine {
                 activeCamera.updateCameraMatrix();
                 timeInput += (System.nanoTime() - start);
                 start = System.nanoTime();
+
+                for(SceneScript script : scripts){
+                    script.update(sceneToRender, deltaTime, totalTime);
+                }
 
                 animationManager.playAnimations(sceneToRender, deltaTime); // Plays all initialized animations in scene
 

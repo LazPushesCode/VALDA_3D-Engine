@@ -48,6 +48,7 @@ public class Entity {
     int indexID; // Entity's animation ID given by AnimationManager
     long prevTime; // Determines how much animation time has passed
     int currentKeyFrame; // Current key frame animation timeline is on
+    double xAnimStart, yAnimStart, zAnimStart; // States the starting position for spline animation type
 
     static final int TRACK_STRIDE = 4; // Size of single entity animation memory
     static final int TRACK_ANIMATIONID = 0;
@@ -802,6 +803,12 @@ public class Entity {
     Entity rotatez(double degree){
         roll += degree;
         return this;
+    }
+    // Initializes xyz animation position used in spline animation interpolation
+    void setAnimationStartPosition(){
+        xAnimStart = this.x;
+        yAnimStart = this.y;
+        zAnimStart = this.z;
     }
     void resetFrameData(){
         // System.out.println("viewspace: " + viewSpaceVectors.get(0)[0]);

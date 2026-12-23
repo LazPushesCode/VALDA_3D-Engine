@@ -1,17 +1,4 @@
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 public class AnimationManager {
     
     double[] transformKeyframeData;
@@ -68,7 +55,9 @@ public class AnimationManager {
         maxTransformAnimationCount = initialtransformAnimationCount;
         maxVectorAnimationCount = initialtransformAnimationCount;
     }
-    void addTransformAnimation(double[] givenKeyFrames){
+    
+    //givenKeyFrames: {move x, move y, movez, rotate x, rotate y, rotate z, scale x, scale y, scale z, duration, type, tension}
+    void addTransformAnimation(double[] givenKeyFrames){ 
         int length = givenKeyFrames.length;
         if((length % TRANSFORM_KEYFRAME_STRIDE) != 0 || (length < TRANSFORM_KEYFRAME_STRIDE)){
             System.out.println("Did not meet array size requirements");
@@ -124,6 +113,7 @@ public class AnimationManager {
         e.animationID = animationID;
         e.prevTime = 0;
         e.currentKeyFrame = 0;
+        e.setAnimationStartPosition();
     }
     void applyAnimationOnMesh(Entity e, int trackIndex, int animationID, double startTime){
         while(meshCount >= maxMeshCount){
@@ -434,7 +424,7 @@ public class AnimationManager {
                 xInterpolated = (b0 * transformKeyframeData[i0] + b1 * transformKeyframeData[i1] + b2 * transformKeyframeData[i2] + b3*transformKeyframeData[i3]);
                 yInterpolated = ( b0 * transformKeyframeData[i0+1] + b1 * transformKeyframeData[i1+1] + b2 * transformKeyframeData[i2+1] + b3*transformKeyframeData[i3+1]);
                 zInterpolated = (b0 * transformKeyframeData[i0+2] + b1 * transformKeyframeData[i1+2] + b2 * transformKeyframeData[i2+2] + b3*transformKeyframeData[i3+2]);
-                e.setWorldPosition(xInterpolated, yInterpolated,zInterpolated);
+                e.setWorldPosition(xInterpolated + e.xAnimStart, yInterpolated+ e.yAnimStart,zInterpolated + e.zAnimStart);
                 e.rotatexWorld(elapsedTime * transformKeyframeData[index+3]);
                 e.rotateyWorld(elapsedTime * transformKeyframeData[index+4]);
                 e.rotatezWorld(elapsedTime * transformKeyframeData[index+5]);
