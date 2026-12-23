@@ -78,7 +78,11 @@ public class AnimationManager {
         for(int i = 1; i < keyFramesAdded; i++){
             int prevIndex = startIndex + ((i-1)*TRANSFORM_KEYFRAME_STRIDE);
             int nextIndex = startIndex + (i*TRANSFORM_KEYFRAME_STRIDE);
-            if(transformKeyframeData[10] == 1)transformKeyframeData[nextIndex] += transformKeyframeData[prevIndex]; 
+            if(transformKeyframeData[10] == 1){
+                transformKeyframeData[nextIndex] += transformKeyframeData[prevIndex]; 
+                transformKeyframeData[nextIndex+1] += transformKeyframeData[prevIndex+1]; 
+                transformKeyframeData[nextIndex+2] += transformKeyframeData[prevIndex+2]; 
+            }
         }
         int blueprintIndex = transformAnimationCount * BLUEPRINT_STRIDE;
         transformBlueprints[blueprintIndex] = startIndex;
@@ -101,6 +105,15 @@ public class AnimationManager {
         int startIndex = vectorKeyFrameCount * VECTOR_KEYFRAME_STRIDE;
         for(int i = startIndex; i < length+startIndex; i++){
             vectorKeyFrameData[i] = givenKeyFrames[i-startIndex];
+        }
+        for(int i = 1; i < keyFramesAdded; i++){
+            int prevIndex = startIndex + ((i-1)*VECTOR_KEYFRAME_STRIDE);
+            int nextIndex = startIndex + (i*VECTOR_KEYFRAME_STRIDE);
+            if(vectorKeyFrameData[4] == 1){
+                vectorKeyFrameData[nextIndex] += vectorKeyFrameData[prevIndex]; 
+                vectorKeyFrameData[nextIndex+1] += vectorKeyFrameData[prevIndex+1]; 
+                vectorKeyFrameData[nextIndex+2] += vectorKeyFrameData[prevIndex+2]; 
+            }
         }
         int blueprintIndex = vectorAnimationCount * BLUEPRINT_STRIDE;
         vectorBlueprints[blueprintIndex] = startIndex;
@@ -264,7 +277,7 @@ public class AnimationManager {
     void playAnimations(Scene s, long currTime){
         for(int i = 0; i < entityCount; i++){
             Entity e = s.entities.get(activeEntities[i]);
-            boolean isFinishedAnimating = evaluateTransformAnimation(e, currTime);
+            boolean isFinishedAnimating = evaluateTransformAnimation(e, currTime, e.entityType > Scene.TYPE_ENTITY);
             if(isFinishedAnimating){
                 removeEntity(s, e);
             }
@@ -370,7 +383,7 @@ public class AnimationManager {
 
         return false;
     }
-    boolean evaluateTransformAnimation(Entity e, double deltaTime){
+    boolean evaluateTransformAnimation(Entity e, double deltaTime, boolean otherEntity){
         double startIndex = transformBlueprints[e.animationID*BLUEPRINT_STRIDE];
         double totalKeyFrames = transformBlueprints[e.animationID*BLUEPRINT_STRIDE+1];
         if(e.currentKeyFrame >= totalKeyFrames){
@@ -399,9 +412,15 @@ public class AnimationManager {
                 yInterpolated = elapsedTime * transformKeyframeData[index+1];
                 zInterpolated = elapsedTime * transformKeyframeData[index+2];
                 e.translate(xInterpolated, yInterpolated, zInterpolated);
-                e.rotatexWorld(elapsedTime * transformKeyframeData[index+3]);
-                e.rotateyWorld(elapsedTime * transformKeyframeData[index+4]);
-                e.rotatezWorld(elapsedTime * transformKeyframeData[index+5]);
+                if(otherEntity){
+                    e.roll += elapsedTime * transformKeyframeData[index+3];
+                    e.yaw += elapsedTime * transformKeyframeData[index+4];
+                    e.pitch += elapsedTime * transformKeyframeData[index+5];
+                } else {
+                    e.rotatexWorld(elapsedTime * transformKeyframeData[index+3]);
+                    e.rotateyWorld(elapsedTime * transformKeyframeData[index+4]);
+                    e.rotatezWorld(elapsedTime * transformKeyframeData[index+5]);
+                }
             }
             case 1 -> {
                 double u = (e.prevTime / duration);
@@ -422,17 +441,19 @@ public class AnimationManager {
                 i1 = (int)startIndex + (i1*TRANSFORM_KEYFRAME_STRIDE);
                 i2 = (int)startIndex + (i2*TRANSFORM_KEYFRAME_STRIDE);
                 i3 = (int)startIndex + (i3*TRANSFORM_KEYFRAME_STRIDE);
-                double x0 = e.xAnimStart;
-                double x1 = transformKeyframeData[i1] + x0;
-                double x2 = transformKeyframeData[i2] + x1;
-                double x3 = transformKeyframeData[i3] + x2;
                 xInterpolated = (b0 * transformKeyframeData[i0] + b1 * transformKeyframeData[i1] + b2 * transformKeyframeData[i2] + b3*transformKeyframeData[i3]);
                 yInterpolated = ( b0 * transformKeyframeData[i0+1] + b1 * transformKeyframeData[i1+1] + b2 * transformKeyframeData[i2+1] + b3*transformKeyframeData[i3+1]);
                 zInterpolated = (b0 * transformKeyframeData[i0+2] + b1 * transformKeyframeData[i1+2] + b2 * transformKeyframeData[i2+2] + b3*transformKeyframeData[i3+2]);
                 e.setWorldPosition(xInterpolated+e.xAnimStart, yInterpolated+e.yAnimStart,zInterpolated+e.zAnimStart);
-                e.rotatexWorld(elapsedTime * transformKeyframeData[index+3]);
-                e.rotateyWorld(elapsedTime * transformKeyframeData[index+4]);
-                e.rotatezWorld(elapsedTime * transformKeyframeData[index+5]);
+                if(otherEntity){
+                    e.roll += elapsedTime * transformKeyframeData[index+3];
+                    e.yaw += elapsedTime * transformKeyframeData[index+4];
+                    e.pitch += elapsedTime * transformKeyframeData[index+5];
+                } else {
+                    e.rotatexWorld(elapsedTime * transformKeyframeData[index+3]);
+                    e.rotateyWorld(elapsedTime * transformKeyframeData[index+4]);
+                    e.rotatezWorld(elapsedTime * transformKeyframeData[index+5]);
+                }
             }
             default -> {
             }

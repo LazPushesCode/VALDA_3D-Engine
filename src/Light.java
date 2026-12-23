@@ -55,6 +55,7 @@ public class Light extends Entity{
         outerCutOff = 0.7;
         linearAttenuation = 0.05;
         quadraticAttenuation = 0.05;
+        entityType = Scene.TYPE_LIGHT;
     }
     void initializeShadowMappingValues(int width, int length){
         if(type == POINT){

@@ -43,6 +43,7 @@ public class Entity {
 
     int ID; // Entity ID given by scene class
     int childrenCount; 
+    int entityType;
 
     int animationID; // Determines the animation to play on entity
     int indexID; // Entity's animation ID given by AnimationManager
@@ -119,7 +120,7 @@ public class Entity {
         parent = null;
         prevTime = 0;
         currentKeyFrame = 0;
-
+        entityType = Scene.TYPE_ENTITY;
         children = new HashMap<>();
     }
     // Sets entity material values including diffuse, specular, and shininess

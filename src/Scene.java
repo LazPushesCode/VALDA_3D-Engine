@@ -43,6 +43,10 @@ public class Scene {
 
     static final int LIGHT_STRIDE = 15; 
 
+    static final int TYPE_ENTITY = 0;
+    static final int TYPE_CAMERA = 1;
+    static final int TYPE_LIGHT = 2;
+
     int entityCount;
     int cameraCount;
     int lightCount;

@@ -31,6 +31,7 @@ public class Camera extends Entity{
         viewMatrix = Matrix.Identity();
         projectionMatrix = Matrix.Identity();
         combinedMatrix = Matrix.Identity();
+        entityType = Scene.TYPE_CAMERA;
         updateCameraMatrix();
     }
     // Applies current transformation on viewMatrix
