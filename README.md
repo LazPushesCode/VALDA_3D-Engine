@@ -108,12 +108,18 @@ To minimize garbage collector overhead, the engine uses flat primitive arrays an
 
 VALDA includes an animation system allowing the user to submit blueprints to the manager for continuous movement of an entity or a group of vectors on that entity.
 
-The **AnimationManager** tracks all active animation instances and interpolates entity transforms, orientations, and camera/vector paths over keyframes.
+The **AnimationManager** tracks all active animation instances and interpolates entity transforms, orientations, scaling, and camera/vector paths over keyframes.
 
 <p align="center">
-  <img src="assets/AnimationTest2.gif" alt="Animation DEMO" width="720" />
+  <img src="assets/AnimationTest2.gif" alt="Animation DEMO" width="500" />
+  <img src="assets/SPLINE_DEMO.gif" alt="Animation DEMO" width="500" />
 </p>
-The GIF showcases animation on an entity's vertex groups-grouping vertices into columns so the AnimationManager can apply keyframe animation to each group independently.
+
+* The left GIF showcases animation on an entity's vertex groups-grouping vertices into columns so the AnimationManager can apply keyframe animation to each group independently.
+
+<br>
+
+* The right GIF showcases Catmull-Rom Spline animation on an entity, with the option to see the full path by toggling it with input 'P'.
 
 <br><br>
 
@@ -239,6 +245,7 @@ The engine supports full custom keyboard bindings, but requires rewiring in orde
 | D | Move Right |  
 | Shift | Toggle Sprint |  
 | V | Wireframe |  
+| P | Animation Path Visible |
 | Ctrl | Move Down |  
 | Space | Move Up |  
 | ↑ | Look Up |  
